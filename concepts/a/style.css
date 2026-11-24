@@ -56,9 +56,6 @@
   --hero-paper: #e4dccd;
   --hero-lilac: #ebe4f8;
   --stage: #e6e3dc;
-  --ru-white: #fbfaf8;
-  --ru-blue-light: #2a63e0;
-  --ru-red: #d52b1e;
   --font: "Onest", Helvetica, Arial, sans-serif;
 
   /* Единая типографическая шкала: Onest, четыре размера заголовков, один размер текста и подписей */
@@ -205,17 +202,15 @@ p { text-wrap: pretty; }
   position: relative; display: grid; place-items: center; aspect-ratio: 1;
   background: var(--accent); color: var(--snow);
 }
-.hero-mark::after { content: ""; position: absolute; right: 0; bottom: 0; width: 22%; aspect-ratio: 1; background: var(--pop); }
 .hero-mark .mark { width: 54%; height: 54%; }
 [data-bg="2"] .hero { background: var(--hero-lilac); }
 [data-bg="2"] .hero::before { content: none; }
 [data-bg="2"] .hero-mark { --hole: var(--pop); --mark-shade: var(--pop-shade); background: var(--pop); }
-[data-bg="2"] .hero-mark::after { background: var(--accent); }
 
 /* ---------- О нас ---------- */
 /* О нас: тёмная сцена. Пока блок прокручивается, сцена стоит на месте: по центру экрана стенд
    сначала прорисовывается линиями (контуры сняты с 3D-модели), потом проявляется картинкой, линии гаснут.
-   Ниже фраза проявляется слово за словом, «российского производства» подчёркивается триколором.
+   Ниже фраза проявляется слово за словом.
    Без скрипта и при «уменьшении движения» всё видно сразу. */
 .about { background: var(--graphite); color: var(--snow); padding-top: var(--section); }
 .about :focus-visible { outline-color: var(--snow); }
@@ -234,15 +229,6 @@ p { text-wrap: pretty; }
 .about-copy { display: grid; justify-items: center; gap: clamp(12px, 2vh, 24px); text-align: center; }
 .about-statement { max-width: 46ch; font-size: clamp(20px, min(2.3vw, 3.4vh), 38px); line-height: 1.1; font-weight: 700; letter-spacing: -0.035em; overflow-wrap: break-word; min-width: 0; }
 .js .about-statement .word { opacity: clamp(0.16, calc((var(--p) - 0.55) / 0.35 * 1.15 * var(--n) - var(--i)), 1); }
-.about-ru {
-  --u: clamp(0%, calc((var(--p) - 0.62) * 800%), 100%);
-  padding-bottom: 0.12em;
-  background:
-    linear-gradient(var(--ru-white), var(--ru-white)) 0 calc(100% - 0.1em) / var(--u) 0.045em no-repeat,
-    linear-gradient(var(--ru-blue-light), var(--ru-blue-light)) 0 calc(100% - 0.055em) / var(--u) 0.045em no-repeat,
-    linear-gradient(var(--ru-red), var(--ru-red)) 0 calc(100% - 0.01em) / var(--u) 0.045em no-repeat;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
 .about .more-link { color: var(--pop); }
 .js .about-copy .more-link { opacity: clamp(0, calc((var(--p) - 0.88) * 10), 1); }
 .js .about-copy .more-link:focus-visible { opacity: 1; }
