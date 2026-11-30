@@ -459,7 +459,8 @@ function onScroll() {
   scrubs.forEach(({ el, mark, lines }) => {
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) return;
-    const p = clamp01(-r.top / Math.max(r.height - vh, 1));
+    // сцена начинает рисоваться, когда она поднялась на треть экрана, чтобы не было пустого экрана под заголовком
+    const p = clamp01((vh * 0.35 - r.top) / Math.max(r.height - vh * 0.65, 1));
     el.style.setProperty("--p", p.toFixed(4));
     mark?.mark?.seek(clamp01(p / 0.8) * mark.mark.frameAt);
     // контуры стенда прорисовываются по очереди (Safari не считает calc в stroke-dashoffset, поэтому из скрипта)
