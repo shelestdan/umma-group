@@ -234,7 +234,7 @@ function sketchController(svg) {
 }
 
 // Знаки, которые двигаются: заставка, первый экран, лента бренда, витрина на странице выбора
-document.querySelectorAll("[data-mark], [data-scroll-mark], [data-scrub-mark], [data-hero-mark], [data-mark-demo] svg").forEach((svg) => {
+document.querySelectorAll("[data-mark], [data-scroll-mark], [data-hero-mark], [data-mark-demo] svg").forEach((svg) => {
   const variant = svg.dataset.variant || pageLogo;
   svg.mark = variant === "sketch" ? sketchController(svg) : svgController(svg);
 });
@@ -399,8 +399,7 @@ const frameHero = document.querySelector("[data-frame-hero]");
 const expands = document.querySelectorAll("[data-expand]");
 const marquees = [...document.querySelectorAll("[data-marquee]")].map((el) => ({ el, mark: el.querySelector("[data-scroll-mark]") }));
 const heroMark = document.querySelector("[data-hero-mark]");
-// Сцена «О нас»: пока блок прокручивается, фраза проявляется слово за словом, а X собирается в раму
-const scrubs = [...document.querySelectorAll("[data-scrub]")].map((el) => ({ el, mark: el.querySelector("[data-scrub-mark]"), lines: [...el.querySelectorAll(".about-lines path")] }));
+// «О нас»: фраза разбивается на слова, чтобы проявлять их по одному при прокрутке
 const wordScrubs = document.querySelectorAll("[data-wordscrub]");
 document.querySelectorAll("[data-words]").forEach((el) => {
   let i = 0;
@@ -421,7 +420,6 @@ document.querySelectorAll("[data-words]").forEach((el) => {
   walk(el);
   el.style.setProperty("--n", i);
 });
-if (reduceMotion) scrubs.forEach(({ mark }) => mark?.mark?.seek(mark.mark.frameAt));
 const depth = document.querySelectorAll("[data-speed]");
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
 
@@ -456,21 +454,11 @@ function onScroll() {
     el.style.setProperty("--q", q.toFixed(4));
     mark?.mark?.seek(q);
   });
-  scrubs.forEach(({ el, mark, lines }) => {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > vh) return;
-    // сцена начинает рисоваться, когда она поднялась на треть экрана, чтобы не было пустого экрана под заголовком
-    const p = clamp01((vh * 0.35 - r.top) / Math.max(r.height - vh * 0.65, 1));
-    el.style.setProperty("--p", p.toFixed(4));
-    mark?.mark?.seek(clamp01(p / 0.8) * mark.mark.frameAt);
-    // контуры стенда прорисовываются по очереди (Safari не считает calc в stroke-dashoffset, поэтому из скрипта)
-    lines.forEach((path, k) => (path.style.strokeDashoffset = (1 - clamp01((p / 0.48 - (k / lines.length) * 0.7) / 0.3)).toFixed(4)));
-  });
-  // Фраза под сценой проявляется, пока блок поднимается от низа экрана к верхней трети
+  // «О нас»: фраза проявляется слово за словом, пока блок поднимается от низа экрана к верхней трети
   wordScrubs.forEach((el) => {
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) return;
-    el.style.setProperty("--p", clamp01((vh * 0.92 - r.top) / (vh * 0.6)).toFixed(4));
+    el.style.setProperty("--p", clamp01((vh * 0.85 - r.top) / (vh * 0.75)).toFixed(4));
   });
   // Глубина: фото внутри рамок смещаются медленнее страницы
   depth.forEach((img) => {
