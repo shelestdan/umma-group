@@ -223,9 +223,8 @@ p { text-wrap: pretty; }
   background: linear-gradient(var(--pop), var(--pop)) 0 calc(100% - 0.02em) / var(--u) 0.08em no-repeat;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.about .more-link { color: var(--pop); }
-.js .about-copy .more-link { opacity: clamp(0, calc((var(--p) - 0.85) * 8), 1); }
-.js .about-copy .more-link:focus-visible { opacity: 1; }
+.js .about-more { opacity: clamp(0, calc((var(--p) - 0.82) * 6), 1); }
+.js .about-more:focus-visible { opacity: 1; }
 .manifesto-block { padding-block: var(--section); }
 .showcase-note, .stand-captions { font-size: var(--fs-label); color: var(--muted); }
 .manifesto { font-size: clamp(40px, 7vw, 112px); line-height: 1; font-weight: 700; letter-spacing: -0.05em; }

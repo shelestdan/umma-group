@@ -456,9 +456,10 @@ function onScroll() {
   });
   // «О нас»: фраза проявляется слово за словом, пока блок поднимается от низа экрана к верхней трети
   wordScrubs.forEach((el) => {
-    const r = el.getBoundingClientRect();
+    // считаем по самой фразе: на широком экране она ниже заголовка, и проявление не должно закончиться за кадром
+    const r = (el.querySelector("[data-words]") || el).getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) return;
-    el.style.setProperty("--p", clamp01((vh * 0.85 - r.top) / (vh * 0.75)).toFixed(4));
+    el.style.setProperty("--p", clamp01((vh * 0.9 - r.top) / (vh * 0.75)).toFixed(4));
   });
   // Глубина: фото внутри рамок смещаются медленнее страницы
   depth.forEach((img) => {
